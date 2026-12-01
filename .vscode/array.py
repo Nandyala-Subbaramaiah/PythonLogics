@@ -1487,7 +1487,71 @@ print(stope_mutable(2))  # Output: [2] (as expected)
 
 
 
+# approach to pythagorean triplet
+"""
+Squaring elements O(n)
+Sorting	O(n log n)
+Two-pointer search O(n²)
+Overall time O(n²)
+Auxiliary space	O(1)
+"""
+
+class Solution:
+    def pythagoreanTriplet(self, arr):
+        n = len(arr)
+        # Square all elements
+        for i in range(n):
+            arr[i] = arr[i] ** 2
+        
+        # Sort the squared elements
+        arr.sort()
+        
+        # Check for triplets
+        for i in range(n - 1, 1, -1):
+            left = 0
+            right = i - 1
+            
+            while left < right:
+                if arr[left] + arr[right] == arr[i]:
+                    return True
+                elif arr[left] + arr[right] < arr[i]:
+                    left += 1
+                else:
+                    right -= 1
+        
+        return False
+
+st=Solution()
+arr=[3, 2, 4, 6, 5]
+print(st.pythagoreanTriplet(arr))
 
 
+#approach 2 for pythagorean triplet
+"""Complexity	Explanation
+Time	O(n²) — two nested loops
+Space	O(n) — hash set stores squared values
 
+1. Optimized approach Hash Set + Square checking
+Instead of sorting and using two pointers, we can:
+1. Store all squared values in a set.
+2. Select two elements a and b.
+3. Calculate a² + b².
+4. Check whether that sum exists in the set.
+"""
 
+class Solution:
+    def pythagoreanTriplet(self, arr):
+        # Create a set of squared values
+        squared_set = set(x ** 2 for x in arr)
+        
+        # Check for triplets
+        for i in range(len(arr)):
+            for j in range(i + 1, len(arr)):
+                if (arr[i] ** 2 + arr[j] ** 2) in squared_set:
+                    return True
+        
+        return False
+
+st=Solution()
+arr=[3, 2, 4, 6, 5]
+print(st.pythagoreanTriplet(arr))

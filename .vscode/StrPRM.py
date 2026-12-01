@@ -1118,3 +1118,59 @@ s2 = input("enter a string")
 
 solution = Solution()
 print("true" if solution.areRotations(s1, s2) else "false")
+
+#Strings are immutable, so we cannot modify their existing contents. However, we can create a new string using concatenation, replace(), or other string operations and assign it to the same variable
+name = "Python"
+
+print(id(name))
+
+name = name + " Developer"
+
+print(id(name))
+
+# Given two arrays of strings, s1[] and s2[], count the number of strings in s2[] that occur as either a prefix or a suffix of at least one string in s1[]. 
+
+# Examples :
+
+# Input: s1 = ["cat", "catanddog", "lion"], s2 = ["cat", "dog", "rat"]
+# Output: 2
+
+def countPrefixSuffix(self, s1, s2):
+    #code here
+    count=0
+    for word in s2:
+        for text in s1:
+            if text.startswith(word) or text.endswith(word):
+                count+=1
+                break
+    return count
+
+s1 = ["cat", "catanddog", "lion"]
+s2 = ["cat", "dog", "rat"]
+print(countPrefixSuffix(None, s1, s2))  # Output: 2
+
+def countPrefixSuffixRemovdOccorances(self, s1, s2):
+    #code here
+    count=0
+    for word in s2:
+        for text in s1:
+            if text.startswith(word) or text.endswith(word):
+                count+=1
+                s1.remove(text)
+                break
+    return s1
+
+s1 = ["cat", "catanddog", "lion"]
+s2 = ["cat", "dog", "rat"]
+print(countPrefixSuffixRemovdOccorances(None, s1, s2))  # Output: 2
+
+def convertToCamelCase(s):
+    words = s.split()
+    camel_case = words[0].lower()  # First word in lowercase
+    for word in words[1:]:
+        camel_case += word.capitalize()  # Capitalize the first letter of subsequent words
+    return camel_case
+
+s = "I got intern at geeksforgeeks"
+res = convertToCamelCase(s)
+print(res)
